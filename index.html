@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6f4e37">
-<title>Coffee Evening ☕</title>
+<meta name="theme-color" content="#100509">
+<title>Midnight Afterglow ✦</title>
 <style>
 :root{--coffee:#6f4e37;--espresso:#2b1d17;--cream:#fff8f0;--latte:#ead7c0;--coral:#e76f51;--green:#3c8060;--ink:#34241d;--muted:#78665b}
 *{box-sizing:border-box}
@@ -189,37 +189,66 @@ button,.button{font-family:inherit;line-height:1.2;letter-spacing:.01em;display:
 .secret-mark:focus-visible{outline:2px solid #f0cd91;outline-offset:3px}
 @media(max-width:420px){.buttons{gap:10px}.buttons button{flex-basis:125px;padding:13px 12px}}
 
+
+/* Midnight Afterglow: red ornament, dark glass and luminous grid */
+:root{--coffee:#d43b4d;--espresso:#090407;--cream:#fff2e9;--latte:#e5b7a1;--coral:#f05a68;--green:#a52b3c;--ink:#fff3ee;--muted:#d8c0bd}
+body{font-family:"DM Sans",Inter,system-ui,sans-serif}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.6px}
+.eyebrow{font-family:"DM Sans",Inter,system-ui,sans-serif}
+body{color:var(--ink);background:linear-gradient(145deg,#080407,#12070c 58%,#070406)}
+body:before{opacity:.32;background-image:linear-gradient(rgba(255,66,88,.19) 1px,transparent 1px),linear-gradient(90deg,rgba(255,66,88,.19) 1px,transparent 1px),radial-gradient(circle,rgba(255,205,175,.7) .8px,transparent 1.8px);background-size:42px 42px,42px 42px,118px 118px;background-position:center,center,12px 18px;animation:gridPulse 7s ease-in-out infinite alternate}
+body:after{opacity:.075;filter:drop-shadow(0 0 46px rgba(224,39,63,.55))}
+@keyframes gridPulse{from{opacity:.18}to{opacity:.38}}
+.card{background:linear-gradient(150deg,rgba(16,7,11,.82),rgba(8,5,9,.86));border:1px solid rgba(238,85,102,.28);box-shadow:0 30px 100px rgba(0,0,0,.62),0 0 38px rgba(180,26,50,.10),inset 0 1px rgba(255,220,208,.08);backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%)}
+.card:before{color:#ef9b85}.eyebrow{color:#ef9b85}.sub{color:#dfc9c6}.notice,footer{color:#bca3a2}
+.pill{background:rgba(193,38,60,.14);color:#ffd9d2;border:1px solid rgba(244,99,111,.3)}
+.yes{background:linear-gradient(135deg,#b42b42,#791526);color:#fff7f2;box-shadow:0 6px 0 #4b101d,0 0 18px rgba(210,48,69,.2)}
+.no{background:linear-gradient(135deg,#261018,#160a0e);color:#ffe1dc;border:1px solid rgba(230,86,104,.55);box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.primary{background:linear-gradient(135deg,#d34254,#831b31);color:#fff7f2;box-shadow:0 6px 0 #4c1020,0 0 22px rgba(208,46,68,.2)}
+.secondary,.choice,.vibe{background:rgba(255,231,225,.055);color:#fff0eb;border:1px solid rgba(235,119,128,.22)}
+.choice.selected,.vibe.selected{background:rgba(177,37,57,.24);border:1px solid #e45b6b;color:#fff;box-shadow:0 0 0 1px rgba(228,91,107,.18),0 0 20px rgba(228,55,78,.12)}
+.field input[type=date],.field textarea,textarea{background:rgba(22,12,16,.94);color:#fff2ee;border-color:rgba(230,102,115,.38)}
+.summary{background:rgba(255,232,228,.055);border-color:rgba(235,119,128,.2);color:#fff0eb}.summary-row{border-color:rgba(235,119,128,.15)}.summary-row span:first-child{color:#d2b4b2}
+.text-link{color:#f1a5a2}.text-link:hover{color:#ffe0d8;text-shadow:0 0 12px rgba(255,120,130,.5)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#ff9c9e}
+button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease}button:hover{filter:brightness(1.13);box-shadow:0 0 20px rgba(223,63,82,.17)}
+.toast-popup{background:rgba(18,7,12,.94);color:#fff0eb;border-color:rgba(232,91,108,.4)}.toast-content p{color:#d8c0bd}
+.newyear-panel{margin:22px 0 8px;padding:16px 12px 10px;border:1px solid rgba(235,93,111,.28);border-radius:18px;background:linear-gradient(135deg,rgba(123,22,42,.2),rgba(20,8,13,.38));box-shadow:inset 0 1px rgba(255,255,255,.04),0 0 28px rgba(193,34,58,.09)}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.countdown>div{padding:10px 4px;border:1px solid rgba(232,91,108,.2);border-radius:12px;background:rgba(0,0,0,.22)}.countdown strong{display:block;font:700 clamp(22px,6vw,32px)/1.1 ui-monospace,monospace;color:#ffe1d8;text-shadow:0 0 16px rgba(238,83,104,.45);font-variant-numeric:tabular-nums}.countdown small{display:block;margin-top:6px;font-size:9px;letter-spacing:1.5px;color:#d39a99}
+@media(max-width:560px){body{background-attachment:scroll;background-position:center center}.newyear-panel{padding:13px 8px 8px}.countdown{gap:5px}}
+
 </style>
 </head>
 <body>
 <main class="card">
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   <section id="landing">
-    <div class="cup" aria-hidden="true">☕</div><div class="eyebrow">A little Christmas invitation</div><div class="pill" style="margin:10px auto 0">🎄 CHRISTMAS EDITION · 2026 ✨</div>
-    <h1>Coffee Evening</h1><p class="sub">A little warmth, a cup of coffee, and a Christmas-season question.</p>
-    <p class="sub">A very serious, highly unofficial coffee proposal is waiting inside. 😂</p>
+    <div class="cup" aria-hidden="true">✦</div><div class="eyebrow">A little midnight magic</div><div class="pill" style="margin:10px auto 0">✧ NEW YEAR EDITION · 2027 ✧</div>
+    <h1>Midnight Afterglow</h1><p class="sub">A little sparkle, a quiet moment, and one very important question.</p>
+    <p class="sub">A small invitation, wrapped in an unreasonable amount of HTML, CSS and festive enthusiasm. ✨</p>
+    <div class="newyear-panel"><div class="eyebrow">The year turns in</div><div class="countdown" aria-label="Countdown to New Year 2027"><div><strong id="nyDays">--</strong><small>DAYS</small></div><div><strong id="nyHours">--</strong><small>HOURS</small></div><div><strong id="nyMinutes">--</strong><small>MINUTES</small></div><div><strong id="nySeconds">--</strong><small>SECONDS</small></div></div><p class="notice" id="nyLabel">Counting down to 1 January 2027 · Kenya time</p></div>
     <button class="primary wide" onclick="startExperience()">Let's Begin →</button>
   </section>
 
   <section id="letter" class="hidden">
-    <div class="eyebrow">Delivered with a little Christmas magic</div><div class="letter-art" aria-hidden="true">💌</div>
-    <div class="letter-paper"><p>Hey you,</p><p>Christmas is a good excuse to slow down, enjoy the little things, and make room for a warm drink and a genuinely lovely conversation.</p><p>So here's a tiny invitation, wrapped in a slightly unreasonable amount of HTML, CSS and festive enthusiasm. 😂</p><p>Nothing complicated. Just coffee, a little time, and a chance to make a nice memory.</p><p style="text-align:right;font-weight:800">— The Coffee Department ☕</p></div>
+    <div class="eyebrow">A note for the final nights of the year</div><div class="letter-art" aria-hidden="true">💌</div>
+    <div class="letter-paper"><p>Hey you,</p><p>The end of the year is a good excuse to slow down, enjoy the little things, and make room for a genuinely lovely conversation.</p><p>So here's a tiny invitation, wrapped in a slightly unreasonable amount of HTML, CSS and festive enthusiasm. 😂</p><p>Nothing complicated. Just a little time, a good conversation, and a chance to make a nice memory.</p><p style="text-align:right;font-weight:800">— A little midnight note ✦</p></div>
     <button class="primary wide" onclick="startExperience()">Continue to the invitation →</button><button class="text-link" onclick="showPage('landing')">← Back</button>
   </section>
   <section id="gallery" class="hidden">
-    <div class="cup" aria-hidden="true">📸</div><div class="eyebrow">Little moments, lovely memories</div><h1>A tiny Christmas gallery</h1><p class="sub">A few little scenes from the kind of evening this invitation has in mind.</p>
-    <div class="gallery-grid"><div class="gallery-card"><strong>Warm cups & long chats</strong><small>Somewhere cozy, away from the rush.</small></div><div class="gallery-card"><strong>Christmas lights</strong><small>A little sparkle makes everything nicer.</small></div><div class="gallery-card"><strong>Sweet treats</strong><small>Pastries are important. This is science.</small></div><div class="gallery-card"><strong>New memories</strong><small>Room for a moment worth remembering.</small></div></div>
+    <div class="cup" aria-hidden="true">✧</div><div class="eyebrow">Little moments, lovely memories</div><h1>A little afterglow</h1><p class="sub">A few small things that make an ordinary evening feel special.</p>
+    <div class="gallery-grid"><div class="gallery-card"><strong>Late-night conversations</strong><small>Unhurried, honest, and full of laughs.</small></div><div class="gallery-card"><strong>Golden lights</strong><small>A little sparkle makes everything nicer.</small></div><div class="gallery-card"><strong>Sweet little moments</strong><small>The kind worth remembering.</small></div><div class="gallery-card"><strong>New memories</strong><small>Room for a moment worth remembering.</small></div></div>
     <button class="primary wide" onclick="openLetter()">Read the little letter ✉️</button><button class="text-link" onclick="showPage('landing')">← Back to home</button>
   </section>
   <section id="admin" class="hidden">
-    <div class="eyebrow">Owner's private corner</div><div class="cup" aria-hidden="true">🔐</div><h1>Coffee Command Center</h1><p class="sub">A private dashboard concept for the invitation owner.</p>
+    <div class="eyebrow">Owner's private corner</div><div class="cup" aria-hidden="true">🔐</div><h1>Afterglow Control Room</h1><p class="sub">A private dashboard concept for the invitation owner.</p>
     <div class="admin-shell"><div style="font-size:34px">🛡️</div><strong>Secure response feed not connected</strong><p class="notice">The current Google Apps Script endpoint accepts submissions, but does not expose a verified owner-only read endpoint yet.</p><div class="menu-grid"><div class="admin-stat"><small>Response feed</small><strong>Locked</strong></div><div class="admin-stat"><small>Notifications</small><strong>Pending</strong></div></div><p class="notice">No response data is stored in this browser or exposed to visitors. Connect a server-verified admin API before enabling private response history.</p></div>
     <button class="text-link" onclick="showPage('landing')">← Return to invitation</button>
   </section>
 
   <section id="question" class="hidden">
-    <div class="cup" aria-hidden="true">☕👀</div><div class="eyebrow">Extremely serious question</div>
-    <h1>So... are you coming<button class="secret-mark" type="button" onclick="openAdmin()" aria-label="Open private owner area" title=" " tabindex="0">?</button></h1><p class="sub">Would you join me for a coffee evening?</p>
+    <div class="cup" aria-hidden="true">✦ 👀</div><div class="eyebrow">Extremely serious question</div>
+    <h1>So... are you coming<button class="secret-mark" type="button" onclick="openAdmin()" aria-label="Open private owner area" title=" " tabindex="0">?</button></h1><p class="sub">Would you spend a little time with me?</p>
     <p class="sub">Please answer responsibly. My imaginary legal team is watching. 😂</p>
     <div class="buttons" id="questionButtons">
       <button class="yes" onclick="chooseAnswer('Yes')">YES 😌</button>
@@ -236,18 +265,11 @@ button,.button{font-family:inherit;line-height:1.2;letter-spacing:.01em;display:
       <button class="choice" data-time="14:00" onclick="selectTime(this)">2:00 PM</button><button class="choice" data-time="15:00" onclick="selectTime(this)">3:00 PM</button><button class="choice" data-time="16:00" onclick="selectTime(this)">4:00 PM</button><button class="choice" data-time="17:00" onclick="selectTime(this)">5:00 PM</button><button class="choice" data-time="18:00" onclick="selectTime(this)">6:00 PM</button><button class="choice" data-time="19:00" onclick="selectTime(this)">7:00 PM</button>
     </div></div>
     <div class="field"><label>✨ Pick the vibe (optional)</label><div class="vibes" id="vibeChoices">
-      <button class="vibe" data-vibe="Quiet Coffee & Catch-up" onclick="selectVibe(this)">☕ Quiet Coffee & Catch-up</button><button class="vibe" data-vibe="Boba / Iced Tea" onclick="selectVibe(this)">🧋 Boba / Iced Tea</button><button class="vibe" data-vibe="Coffee + Pastries / Dessert" onclick="selectVibe(this)">🍩 Coffee + Pastries</button><button class="vibe" data-vibe="Coffee To-Go & Walk" onclick="selectVibe(this)">🚶 Coffee To-Go & Walk</button>
+      <button class="vibe" data-vibe="Quiet Catch-up" onclick="selectVibe(this)">🌙 Quiet Catch-up</button><button class="vibe" data-vibe="Something Refreshing" onclick="selectVibe(this)">🧋 Boba / Iced Tea</button><button class="vibe" data-vibe="Dessert & Conversation" onclick="selectVibe(this)">🍩 Coffee + Pastries</button><button class="vibe" data-vibe="A Little Walk" onclick="selectVibe(this)">🚶 Coffee To-Go & Walk</button>
     </div></div>
 
-    <div class="field"><label>🍪 Build your little coffee order (optional)</label><div class="menu-grid" id="menuChoices">
-      <button class="menu-item" data-menu="Hot chocolate" onclick="toggleMenu(this)"><span>🍫</span><strong>Hot chocolate</strong><small>Cozy and chocolatey</small></button>
-      <button class="menu-item" data-menu="Cappuccino" onclick="toggleMenu(this)"><span>☕</span><strong>Cappuccino</strong><small>A classic little cup</small></button>
-      <button class="menu-item" data-menu="Vanilla latte" onclick="toggleMenu(this)"><span>🥛</span><strong>Vanilla latte</strong><small>Soft, sweet and smooth</small></button>
-      <button class="menu-item" data-menu="Tea and pastries" onclick="toggleMenu(this)"><span>🫖</span><strong>Tea & pastries</strong><small>For the non-coffee team</small></button>
-      <button class="menu-item" data-menu="Iced coffee" onclick="toggleMenu(this)"><span>🧋</span><strong>Iced coffee</strong><small>Chilled and refreshing</small></button>
-      <button class="menu-item" data-menu="Surprise me" onclick="toggleMenu(this)"><span>🎁</span><strong>Surprise me</strong><small>Dealer's choice!</small></button>
-    </div><p class="notice">Just preferences, not a real order. We can decide the details together.</p></div>
-    <div class="field"><label for="noteInput">💬 Anything else? (optional)</label><textarea id="noteInput" maxlength="500" placeholder="A preference, a request, or a very important pastry opinion..."></textarea></div>
+     
+    <div class="field"><label for="noteInput">💬 Anything else? (optional)</label><textarea id="noteInput" maxlength="500" placeholder="A thought, a preference, or anything you want to add..."></textarea></div>
     <div id="scheduleError" class="error-banner hidden" role="alert"></div>
     <button class="primary wide" onclick="goToFinal()">Continue to final message →</button><button class="text-link" onclick="showPage('question',2)">← Back to the question</button>
   </section>
@@ -262,9 +284,9 @@ button,.button{font-family:inherit;line-height:1.2;letter-spacing:.01em;display:
     <p class="notice">Nothing is sent until Submit is pressed.</p>
   </section>
   <section id="success" class="hidden">
-    <div class="success-icon" aria-hidden="true"><span class="steam">♨️</span>☕</div><div class="eyebrow">Transmission complete</div><h1 id="successTitle">Message received!</h1><p class="sub" id="successText"></p><p class="notice">The coffee department has received its official paperwork. 😂</p><div id="countdownWrap" class="admin-shell hidden"><div class="eyebrow">Until coffee time</div><div class="countdown"><div><strong id="cdDays">--</strong><small>DAYS</small></div><div><strong id="cdHours">--</strong><small>HOURS</small></div><div><strong id="cdMinutes">--</strong><small>MINUTES</small></div><div><strong id="cdSeconds">--</strong><small>SECONDS</small></div></div><p class="notice" id="countdownLabel"></p></div>
+    <div class="success-icon" aria-hidden="true">✦</div><div class="eyebrow">Transmission complete</div><h1 id="successTitle">Message received!</h1><p class="sub" id="successText"></p><p class="notice">Your message has safely made its way through. ✨</p><div id="countdownWrap" class="admin-shell hidden"><div class="eyebrow">Until your chosen date</div><div class="countdown"><div><strong id="cdDays">--</strong><small>DAYS</small></div><div><strong id="cdHours">--</strong><small>HOURS</small></div><div><strong id="cdMinutes">--</strong><small>MINUTES</small></div><div><strong id="cdSeconds">--</strong><small>SECONDS</small></div></div><p class="notice" id="countdownLabel"></p></div>
   </section>
-  <footer>Crafted with caffeine & a little Christmas magic ☕</footer><button class="sound-toggle" id="soundToggle" onclick="toggleSound()" aria-pressed="false">♫ Sound off</button>
+  <footer>Made with a little midnight magic ✦</footer><button class="sound-toggle" id="soundToggle" onclick="toggleSound()" aria-pressed="false">♫ Sound off</button>
 </main>
 
 <div id="toastPopup" class="toast-popup hidden" role="status" aria-live="polite" aria-atomic="true">
@@ -283,20 +305,20 @@ button,.button{font-family:inherit;line-height:1.2;letter-spacing:.01em;display:
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbwSuCFhu5GQRU4Yqfu9XtznV7gZ_3LuI-gqdejXY0g8YgOXhCoPsEYHswy3CEGuj_PFtw/exec";
 
 const noPopups = [
-  ["👀","OBJECTION!","Are you sure? We haven't even had the coffee yet!"],
-  ["☕","A VERY IMPORTANT ANNOUNCEMENT","Coffee, good vibes, and absolutely no awkward interviews. Consider the offer."],
+  ["👀","OBJECTION!","Are you sure? We haven't even reached the good part yet!"],
+  ["✨","A VERY IMPORTANT ANNOUNCEMENT","Good vibes, a little sparkle, and absolutely no awkward interviews. Consider the offer."],
   ["😭","THE EFFORT!","I even made a whole website for this. THE WEBSITE HAS CSS!"],
-  ["🤨","PREMIUM OFFER","You're rejecting a premium coffee experience? In THIS economy?"],
-  ["📣","FORMAL OPENING STATEMENT","Please allow the prosecution to present Exhibit A: coffee and snacks."],
+  ["🤨","PREMIUM OFFER","You're rejecting a premium evening? In THIS economy?"],
+  ["📣","FORMAL OPENING STATEMENT","Please allow the prosecution to present Exhibit A: good company and a little sparkle."],
   ["🥹","EXCELLENT DECISION THEORY","Imagine saying yes. Congratulations, you're already making excellent decisions."],
   ["💀","DEVELOPMENT COSTS","I've written more code for this invitation than some people write essays."],
-  ["🛰️","COFFEE PROPAGANDA","One coffee. A few laughs. Potentially an elite beverage-related memory."],
-  ["😭","NO SUBSCRIPTION REQUIRED","THE COFFEE ISN'T EVEN ASKING YOU TO PAY A MONTHLY SUBSCRIPTION!"],
+  ["🛰️","MIDNIGHT PROPAGANDA","One evening. A few laughs. Potentially an elite memory."],
+  ["😭","NO SUBSCRIPTION REQUIRED","THIS INVITATION ISN'T EVEN ASKING YOU TO PAY A MONTHLY SUBSCRIPTION!"],
   ["🤝","COUNTEROFFER","You say yes, and I promise not to mention this website more than 47 times."],
   ["😂","THE DIVS ARE DISAPPOINTED","Even my HTML thinks we deserve a chance. Don't disappoint the divs."],
   ["🥲","PRODUCTION BUDGET","I've animated buttons, written scripts, and negotiated with CSS. Respect the budget."],
-  ["🚨","CRITICAL REJECTION LEVEL","Rejection levels are rising. The coffee department has requested emergency assistance."],
-  ["🧎","FINAL APPEAL","PLEASE. THINK OF THE COFFEE BEANS. THEY DID NOTHING WRONG."]
+  ["🚨","CRITICAL REJECTION LEVEL","Rejection levels are rising. The invitation department has requested emergency assistance."],
+  ["🧎","FINAL APPEAL","PLEASE. THINK OF THE CONFETTI. IT DID NOTHING WRONG."]
 ];
 
 const DOMAIN_AT = 5;
@@ -327,7 +349,8 @@ function openAdmin(){showPage("admin")}
 function toggleMenu(button){const item=button.dataset.menu;if(selectedMenu.includes(item)){selectedMenu=selectedMenu.filter(x=>x!==item);button.classList.remove("selected")}else{selectedMenu.push(item);button.classList.add("selected")}vibrate(15)}
 function playChime(){if(!soundContext||soundContext.state!=="running")return;const now=soundContext.currentTime;[523.25,659.25,783.99].forEach((frequency,index)=>{const osc=soundContext.createOscillator(),gain=soundContext.createGain();osc.type="sine";osc.frequency.value=frequency;gain.gain.setValueAtTime(.0001,now+index*.18);gain.gain.exponentialRampToValueAtTime(.025,now+index*.18+.04);gain.gain.exponentialRampToValueAtTime(.0001,now+index*.18+1.2);osc.connect(gain);gain.connect(soundContext.destination);osc.start(now+index*.18);osc.stop(now+index*.18+1.25)})}
 function toggleSound(){const button=$("soundToggle");if(!soundOn){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx){showToast(["🔇","AUDIO UNAVAILABLE","This browser does not support optional sound."]);return}soundContext=soundContext||new AudioCtx();soundContext.resume();soundOn=true;playChime();soundTimer=setInterval(playChime,9000);button.textContent="♫ Sound on";button.setAttribute("aria-pressed","true")}catch(error){showToast(["🔇","SOUND UNAVAILABLE","Your browser blocked audio. Continue without it."])}}else{soundOn=false;clearInterval(soundTimer);if(soundContext)soundContext.suspend();button.textContent="♫ Sound off";button.setAttribute("aria-pressed","false")}}
-function startCountdown(date,time){clearInterval(countdownTimer);const target=new Date(date+"T"+time+":00").getTime();if(!Number.isFinite(target))return;$("countdownWrap").classList.remove("hidden");$("countdownLabel").textContent="Counting down to "+niceDate(date)+" at "+niceTime(time)+".";function tick(){const diff=target-Date.now();if(diff<=0){["cdDays","cdHours","cdMinutes","cdSeconds"].forEach(id=>$(id).textContent="00");$("countdownLabel").textContent="It’s coffee time. ☕";clearInterval(countdownTimer);return}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$("cdDays").textContent=String(d).padStart(2,"0");$("cdHours").textContent=String(h).padStart(2,"0");$("cdMinutes").textContent=String(m).padStart(2,"0");$("cdSeconds").textContent=String(s).padStart(2,"0")}tick();countdownTimer=setInterval(tick,1000)}
+function startCountdown(date,time){clearInterval(countdownTimer);const target=new Date(date+"T"+time+":00").getTime();if(!Number.isFinite(target))return;$("countdownWrap").classList.remove("hidden");$("countdownLabel").textContent="Counting down to "+niceDate(date)+" at "+niceTime(time)+".";function tick(){const diff=target-Date.now();if(diff<=0){["cdDays","cdHours","cdMinutes","cdSeconds"].forEach(id=>$(id).textContent="00");$("countdownLabel").textContent="Your chosen date is here. ✨";clearInterval(countdownTimer);return}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$("cdDays").textContent=String(d).padStart(2,"0");$("cdHours").textContent=String(h).padStart(2,"0");$("cdMinutes").textContent=String(m).padStart(2,"0");$("cdSeconds").textContent=String(s).padStart(2,"0")}tick();countdownTimer=setInterval(tick,1000)}
+function startNewYearCountdown(){const target=Date.UTC(2026,11,31,21,0,0);function tick(){const diff=Math.max(0,target-Date.now());const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);[["nyDays",d],["nyHours",h],["nyMinutes",m],["nySeconds",s]].forEach(([id,value])=>{const el=$(id);if(el)el.textContent=String(value).padStart(2,"0")});const label=$("nyLabel");if(label)label.textContent=diff===0?"Happy New Year 2027! · Kenya time":"Until 1 January 2027 at 00:00 · Kenya time (EAT)"}tick();setInterval(tick,1000)}
 
 function wait(ms){return new Promise(resolve=>setTimeout(resolve,reduceMotion?ms*.35:ms))}
 function vibrate(ms=40){try{if("vibrate" in navigator)navigator.vibrate(ms)}catch(e){}}
@@ -447,7 +470,7 @@ function becomeCaughtButton(){
   button.style.left="";button.style.top="";
   button.textContent="YOU'VE BEEN CAUGHT 💀";
   button.onclick=function(){chooseAnswer("Yes")};
-  $("noNotice").textContent="INFINITY HOLDS. THE NO BUTTON HAS BEEN CAUGHT. ☕";
+  $("noNotice").textContent="INFINITY HOLDS. THE NO BUTTON HAS BEEN CAUGHT. ✦";
 }
 async function startDomainExpansion(){
   if(domainRunning)return;
@@ -555,20 +578,20 @@ async function submitResponse(){
   const payload={
     response:answer,noPresses:noAttempts,date:date,dateLabel:niceDate(date),time:selectedTime,timeLabel:niceTime(selectedTime),
     vibe:selectedVibe,menu:selectedMenu,finalMessage:selectedMessage==="__custom__"?"Custom message":selectedMessage,customMessage:custom,
-    note:$("noteInput").value.trim(),source:"Coffee Evening v2.2",experienceStartedAt:startedAt
+    note:$("noteInput").value.trim(),source:"Midnight Afterglow 2027",experienceStartedAt:startedAt
   };
-  isSubmitting=true;$("submitBtn").disabled=true;$("submitBtn").textContent="Sending... ☕";$("submitError").classList.add("hidden");
+  isSubmitting=true;$("submitBtn").disabled=true;$("submitBtn").textContent="Sending... ✦";$("submitError").classList.add("hidden");
   try{
     const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),mode:"cors"});
     if(!response.ok)throw new Error("Server returned "+response.status);
     const result=await response.json();
     if(!result.ok)throw new Error(result.error||"The server could not save the response.");
     $("successTitle").textContent=answer==="Yes"?"Awesome! It's official.":"Message received!";
-    $("successText").textContent=answer==="Yes"?"Looking forward to it! ☕✨ "+niceDate(date)+" at "+niceTime(selectedTime)+".":"Thanks for playing along anyway. Your answer has been recorded. ☕";
+    $("successText").textContent=answer==="Yes"?"Looking forward to it! ✨ "+niceDate(date)+" at "+niceTime(selectedTime)+".":"Thanks for playing along anyway. Your answer has been recorded. ✨";
     showPage("success",5);if(answer==="Yes")startCountdown(date,selectedTime);vibrate([35,45,35]);
   }catch(error){
-    $("submitError").textContent="The coffee satellites lost signal. Your choices are still here, so please try again. 📡 ("+String(error.message||error)+")";
-    $("submitError").classList.remove("hidden");isSubmitting=false;$("submitBtn").disabled=false;$("submitBtn").textContent="Try Again 🚀";
+    $("submitError").textContent="The signal slipped for a moment. Your choices are still here, so please try again. 📡 ("+String(error.message||error)+")";
+    $("submitError").classList.remove("hidden");isSubmitting=false;$("submitBtn").disabled=false;$("submitBtn").textContent="Try Again ✦";
   }
 }
 
@@ -584,6 +607,8 @@ window.addEventListener("resize",()=>{
 });
 
 initDatePicker();
+startNewYearCountdown();
+fetch("./ornament.jpg.b64").then(response=>{if(!response.ok)throw new Error("background asset unavailable");return response.text()}).then(encoded=>{const clean=encoded.trim();if(clean)document.body.style.backgroundImage='linear-gradient(rgba(5,2,5,.73),rgba(5,2,5,.86)),url("data:image/jpeg;base64,'+clean+'")'}).catch(()=>{});
 </script>
 </body>
 </html>
