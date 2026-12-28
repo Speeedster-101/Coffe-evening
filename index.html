@@ -243,6 +243,16 @@ button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,bord
 .dashboard-note p{margin:5px 0 0;max-width:none;font-size:11px}
 @media(max-width:480px){.dashboard-head{display:block}.secure-chip{margin-top:10px}.dashboard-stats{gap:6px}.dashboard-stat{padding:11px 8px}.dashboard-stat small{font-size:7px;letter-spacing:.6px}.dashboard-stat strong{font-size:20px}.dashboard-stat span{font-size:9px}.dashboard-panel-title{align-items:flex-start;flex-direction:column}}
 
+
+/* Playful low-pressure touches */
+.icebreaker-card{margin:17px 0 13px;padding:15px;text-align:left;border:1px solid rgba(235,119,128,.22);border-radius:17px;background:linear-gradient(135deg,rgba(181,39,61,.13),rgba(255,230,226,.035));box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.icebreaker-top{display:flex;align-items:center;gap:10px}.icebreaker-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;border:1px solid rgba(236,110,125,.25);border-radius:12px;background:rgba(173,35,56,.15);font-size:19px}
+.icebreaker-top strong,.icebreaker-top small{display:block}.icebreaker-top strong{font-size:12px;color:#ffe9e4}.icebreaker-top small{margin-top:3px;font-size:10px;color:#c6afb0}
+#icebreakerPrompt{min-height:44px;margin:13px 0 10px;color:#fff0eb;font-size:14px;line-height:1.55}
+.icebreaker-button{min-height:36px;padding:8px 12px;border:1px solid rgba(236,110,125,.28);border-radius:10px;background:rgba(173,35,56,.14);color:#ffd9d2;font-size:11px}
+.prompt-pop{animation:promptPop .32s ease}@keyframes promptPop{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.no{position:relative!important;left:auto!important;top:auto!important}
+
 </style>
 </head>
 <body>
@@ -287,7 +297,7 @@ button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,bord
       <button class="yes" onclick="chooseAnswer('Yes')">YES 😌</button>
       <button class="no" id="noBtn" onclick="pressNo()">NO 😭</button>
     </div>
-    <p class="notice" id="noNotice">The NO button has free will. Its excuses, however, are questionable. 💀</p>
+    <p class="notice" id="noNotice">No is a perfectly valid answer. The button promises to behave. 😂</p>
     <div id="domainTerm" class="domain-term hidden" role="log" aria-live="polite" aria-label="System terminal"></div>
   </section>
   <section id="schedule" class="hidden">
@@ -302,6 +312,11 @@ button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,bord
     </div></div>
 
      
+    <div class="icebreaker-card">
+      <div class="icebreaker-top"><span class="icebreaker-icon">🎲</span><div><strong>Emergency conversation starter</strong><small>For when the conversation takes a tiny coffee break.</small></div></div>
+      <p id="icebreakerPrompt" aria-live="polite">Would you rather have a pause button or a rewind button for real life?</p>
+      <button type="button" class="icebreaker-button" onclick="nextIcebreaker()">Give me another one ↻</button>
+    </div>
     <div class="field"><label for="noteInput">💬 Anything else? (optional)</label><textarea id="noteInput" maxlength="500" placeholder="A thought, a preference, or anything you want to add..."></textarea></div>
     <div id="scheduleError" class="error-banner hidden" role="alert"></div>
     <button class="primary wide" onclick="goToFinal()">Continue to final message →</button><button class="text-link" onclick="showPage('question',2)">← Back to the question</button>
@@ -387,6 +402,29 @@ function startNewYearCountdown(){const target=Date.UTC(2026,11,31,21,0,0);functi
 
 function wait(ms){return new Promise(resolve=>setTimeout(resolve,reduceMotion?ms*.35:ms))}
 function vibrate(ms=40){try{if("vibrate" in navigator)navigator.vibrate(ms)}catch(e){}}
+const icebreakers=[
+  "Would you rather have a pause button or a rewind button for real life?",
+  "What's a completely useless skill you would love to master?",
+  "If your life had a theme song, what would play when you enter a room?",
+  "Would you rather explore space or the deepest parts of the ocean?",
+  "What's a food combination you defend even though everyone judges it?",
+  "If we had to plan a spontaneous mini-adventure, where are we going?",
+  "Which fictional world would you visit for one day?",
+  "What's the funniest thing you've confidently been wrong about?"
+];
+let lastIcebreaker=-1;
+function nextIcebreaker(){
+  let index=Math.floor(Math.random()*icebreakers.length);
+  if(icebreakers.length>1&&index===lastIcebreaker)index=(index+1)%icebreakers.length;
+  lastIcebreaker=index;
+  const prompt=$("icebreakerPrompt");
+  prompt.classList.remove("prompt-pop");
+  void prompt.offsetWidth;
+  prompt.textContent=icebreakers[index];
+  prompt.classList.add("prompt-pop");
+  vibrate(15);
+}
+
 function startExperience(){startedAt=new Date().toISOString();showPage("question",1);vibrate(25)}
 
 function showPage(id,step){
@@ -530,17 +568,9 @@ async function startDomainExpansion(){
 
 function pressNo(){
   if(popupOnFinal||domainRunning)return;
-  noAttempts++;vibrate(40);
-  if(noAttempts===DOMAIN_AT){startDomainExpansion();return}
-  if(noAttempts===WARNING_AT){
-    const warning=["⚠️","FINAL WARNING","BAD DECISION DETECTED. GOJO SATORU IS NO LONGER PLAYING AROUND. ♾️"];
-    showToast(warning,4500,true);
-    $("noNotice").textContent="⚠️ FINAL WARNING ISSUED. INFINITY PROTOCOL IMMINENT.";
-    moveNoButton();return;
-  }
-  const message=noPopups[Math.min(noAttempts-1,noPopups.length-1)];
-  showToast(message,2500);
-  moveNoButton();
+  noAttempts++;vibrate(20);
+  showToast(["👍","NO WORRIES","No pressure at all. Thanks for being honest. The button will stay exactly where it is. 😂"],3200);
+  $("noNotice").textContent="All good! No pressure, no disappearing buttons, no dramatic soundtrack. 😌";
 }
 
 /* Answer and scheduling */
