@@ -86,14 +86,101 @@ footer{font-size:11px;color:#9a8677;margin-top:24px}
 .yes.caught{background:#0b1626;color:#B8EAFF;border:1px solid #35BAFF;box-shadow:0 7px 0 #14344f,0 0 18px rgba(53,186,255,.35)}
 @media(max-width:380px){.choice-grid{gap:6px}.choice{font-size:12px;padding:10px 3px}.vibe{font-size:12px;padding:10px}.card{border-radius:22px}.toast-popup{width:min(290px,calc(100vw - 24px))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.d-ring,.d-flash,#domainFx{display:none}}
+
+/* Christmas Afterglow theme */
+:root{
+  --coffee:#b84b59;--espresso:#10251e;--cream:#fff7ed;--latte:#e9d8c4;
+  --coral:#d96b72;--green:#287653;--ink:#fff5e9;--muted:#d5c5b7;
+}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(185,75,89,.26),transparent 34%),
+    radial-gradient(ellipse at 88% 85%,rgba(196,155,83,.13),transparent 32%),
+    linear-gradient(145deg,#071b16 0%,#102b22 48%,#24151d 100%);
+}
+body:before{
+  opacity:.5;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.78) 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,226,184,.55) .8px,transparent 1.8px);
+  background-size:88px 88px,137px 137px;
+  background-position:0 0,34px 52px;
+  animation:christmasDrift 24s linear infinite;
+}
+body:after{
+  content:"";
+  position:fixed;
+  z-index:0;
+  pointer-events:none;
+  width:min(76vw,760px);
+  aspect-ratio:1;
+  right:-17vw;
+  top:50%;
+  transform:translateY(-50%) rotate(-9deg);
+  opacity:.105;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 456S35 320 35 158C35 54 166 20 256 130 346 20 477 54 477 158 477 320 256 456 256 456Z' fill='%23e9a5a0' stroke='%23f5d9a4' stroke-width='9'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 0 42px rgba(218,93,111,.38));
+}
+@keyframes christmasDrift{from{background-position:0 0,34px 52px}to{background-position:0 220px,34px 272px}}
+.card{
+  z-index:1;
+  color:#fff5e9;
+  background:linear-gradient(155deg,rgba(20,48,38,.96),rgba(35,26,31,.96));
+  border:1px solid rgba(237,202,153,.28);
+  box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.card:before{
+  content:"✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
+  display:block;
+  color:#e8c78e;
+  font-size:11px;
+  letter-spacing:7px;
+  margin:-8px 0 16px;
+  opacity:.78;
+}
+.eyebrow{color:#e9c68b}
+.sub{color:#dfd0c3}
+.notice{color:#c3b1a3}
+footer{color:#bba797}
+.progress{background:rgba(255,255,255,.13)}
+.progress span{background:linear-gradient(90deg,#b84b59,#e7c58b)}
+.pill{background:rgba(226,190,135,.13);color:#f1d7a7;border:1px solid rgba(226,190,135,.24)}
+.yes{background:linear-gradient(135deg,#2e8b61,#1e6949);box-shadow:0 7px 0 #174b36}
+.no{background:#542b35;color:#ffe5df;border:1px solid #a85c67}
+.primary{background:linear-gradient(135deg,#b94d5c,#873544);color:#fff8f0;box-shadow:0 7px 0 #642b37}
+.secondary,.choice,.vibe{background:rgba(255,245,233,.09);color:#fff2e5;border:1px solid rgba(237,202,153,.2)}
+.choice.selected,.vibe.selected{background:rgba(50,133,91,.32);border:2px solid #76c49a;color:#fff}
+.field input[type=date],.field textarea,textarea{
+  background:rgba(255,248,239,.97);color:#34241d;border-color:#b99a7c;
+}
+.summary{background:rgba(255,245,233,.08);border-color:rgba(237,202,153,.22);color:#fff2e5}
+.summary-row{border-color:rgba(237,202,153,.16)}
+.summary-row span:first-child{color:#d2bca9}
+.text-link{color:#f0cd91}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#f0cd91}
+.toast-popup{background:rgba(22,43,35,.92);color:#fff2e5;border-color:rgba(237,202,153,.35)}
+.toast-content p{color:#d5c5b7}
+.error-banner{background:rgba(132,44,51,.35);color:#ffe0dc;border:1px solid rgba(235,130,130,.25)}
+@media(max-width:560px){
+  body{padding:12px}
+  .card{max-height:calc(100dvh - 24px)}
+  body:after{width:105vw;right:-38vw;opacity:.085}
+}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+
 </style>
 </head>
 <body>
 <main class="card">
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
   <section id="landing">
-    <div class="cup" aria-hidden="true">☕</div><div class="eyebrow">A small invitation</div>
-    <h1>Coffee Evening</h1><p class="sub">One tiny question. Potentially excellent snacks.</p>
+    <div class="cup" aria-hidden="true">☕</div><div class="eyebrow">A little Christmas invitation</div><div class="pill" style="margin:10px auto 0">🎄 CHRISTMAS EDITION · 2026 ✨</div>
+    <h1>Coffee Evening</h1><p class="sub">A little warmth, a cup of coffee, and a Christmas-season question.</p>
     <p class="sub">A very serious, highly unofficial coffee proposal is waiting inside. 😂</p>
     <button class="primary wide" onclick="startExperience()">Let's Begin →</button>
   </section>
