@@ -192,7 +192,10 @@ button,.button{font-family:inherit;line-height:1.2;letter-spacing:.01em;display:
 
 /* Midnight Afterglow: red ornament, dark glass and luminous grid */
 :root{--coffee:#d43b4d;--espresso:#090407;--cream:#fff2e9;--latte:#e5b7a1;--coral:#f05a68;--green:#a52b3c;--ink:#fff3ee;--muted:#d8c0bd}
-body{color:var(--ink);background:linear-gradient(rgba(5,2,5,.73),rgba(5,2,5,.86)),url('./ornament.jpg') center 42%/cover fixed no-repeat,#080407}
+body{font-family:"DM Sans",Inter,system-ui,sans-serif}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.6px}
+.eyebrow{font-family:"DM Sans",Inter,system-ui,sans-serif}
+body{color:var(--ink);background:linear-gradient(145deg,#080407,#12070c 58%,#070406)}
 body:before{opacity:.32;background-image:linear-gradient(rgba(255,66,88,.19) 1px,transparent 1px),linear-gradient(90deg,rgba(255,66,88,.19) 1px,transparent 1px),radial-gradient(circle,rgba(255,205,175,.7) .8px,transparent 1.8px);background-size:42px 42px,42px 42px,118px 118px;background-position:center,center,12px 18px;animation:gridPulse 7s ease-in-out infinite alternate}
 body:after{opacity:.075;filter:drop-shadow(0 0 46px rgba(224,39,63,.55))}
 @keyframes gridPulse{from{opacity:.18}to{opacity:.38}}
@@ -605,6 +608,7 @@ window.addEventListener("resize",()=>{
 
 initDatePicker();
 startNewYearCountdown();
+fetch("./ornament.jpg.b64").then(response=>{if(!response.ok)throw new Error("background asset unavailable");return response.text()}).then(encoded=>{const clean=encoded.trim();if(clean)document.body.style.backgroundImage='linear-gradient(rgba(5,2,5,.73),rgba(5,2,5,.86)),url("data:image/jpeg;base64,'+clean+'")'}).catch(()=>{});
 </script>
 </body>
 </html>
