@@ -217,6 +217,32 @@ button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,bord
 .countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.countdown>div{padding:10px 4px;border:1px solid rgba(232,91,108,.2);border-radius:12px;background:rgba(0,0,0,.22)}.countdown strong{display:block;font:700 clamp(22px,6vw,32px)/1.1 ui-monospace,monospace;color:#ffe1d8;text-shadow:0 0 16px rgba(238,83,104,.45);font-variant-numeric:tabular-nums}.countdown small{display:block;margin-top:6px;font-size:9px;letter-spacing:1.5px;color:#d39a99}
 @media(max-width:560px){body{background-attachment:scroll;background-position:center center}.newyear-panel{padding:13px 8px 8px}.countdown{gap:5px}}
 
+
+/* Smoked-glass refinement and owner workspace */
+.card{background:linear-gradient(145deg,rgba(13,7,11,.53),rgba(8,5,9,.59));border-color:rgba(244,111,125,.25);box-shadow:0 28px 90px rgba(0,0,0,.46),0 0 34px rgba(180,26,50,.08),inset 0 1px rgba(255,220,208,.10);backdrop-filter:blur(19px) saturate(145%);-webkit-backdrop-filter:blur(19px) saturate(145%)}
+.admin-shell{background:rgba(12,6,10,.38);border:1px solid rgba(235,119,128,.18);border-radius:20px;padding:18px}
+.dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;text-align:left;margin:12px 0 20px}
+.dashboard-kicker{display:block;color:#e99aa0;font-size:9px;font-weight:800;letter-spacing:2px}
+.dashboard-head h2,.dashboard-panel h3{margin:5px 0 6px;color:#fff0eb;font-size:19px;font-weight:600}
+.secure-chip,.locked-label{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(236,110,125,.25);border-radius:99px;background:rgba(173,35,56,.12);color:#f3b6b7;font-size:9px;letter-spacing:.8px;white-space:nowrap}
+.secure-chip i{width:6px;height:6px;border-radius:50%;background:#e6ad77;box-shadow:0 0 9px #e6ad77}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 14px}
+.dashboard-stat{min-width:0;padding:13px 11px;text-align:left;border:1px solid rgba(236,110,125,.18);border-radius:15px;background:rgba(255,230,226,.045)}
+.dashboard-stat small{display:block;color:#d79a9e;font-size:8px;letter-spacing:1px;font-weight:800}
+.dashboard-stat strong{display:block;margin:8px 0 3px;color:#fff0eb;font-size:23px;font-weight:600}
+.dashboard-stat span{display:block;color:#bfa9aa;font-size:10px;line-height:1.4}
+.dashboard-panel{padding:16px 14px;border:1px solid rgba(236,110,125,.2);border-radius:18px;background:rgba(4,2,5,.28);text-align:left}
+.dashboard-panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dashboard-panel h3{font-size:17px;margin-bottom:0}
+.dashboard-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:27px 12px 19px}
+.empty-orbit{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(236,110,125,.3);border-radius:50%;color:#ffb9b8;font-size:23px;box-shadow:0 0 24px rgba(210,55,78,.14),inset 0 0 16px rgba(210,55,78,.08);margin-bottom:13px}
+.dashboard-empty strong{color:#fff0eb;font-size:14px}
+.dashboard-empty p,.dashboard-note p{max-width:390px;margin:8px auto 0;color:#c6afb0;font-size:12px;line-height:1.65}
+.dashboard-note{margin-top:13px;padding:13px 15px;border-left:2px solid rgba(225,99,115,.65);border-radius:0 12px 12px 0;background:rgba(178,40,59,.07);text-align:left}
+.dashboard-note strong{font-size:11px;color:#f0b2b2;letter-spacing:.5px}
+.dashboard-note p{margin:5px 0 0;max-width:none;font-size:11px}
+@media(max-width:480px){.dashboard-head{display:block}.secure-chip{margin-top:10px}.dashboard-stats{gap:6px}.dashboard-stat{padding:11px 8px}.dashboard-stat small{font-size:7px;letter-spacing:.6px}.dashboard-stat strong{font-size:20px}.dashboard-stat span{font-size:9px}.dashboard-panel-title{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -242,7 +268,14 @@ button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,bord
   </section>
   <section id="admin" class="hidden">
     <div class="eyebrow">Owner's private corner</div><div class="cup" aria-hidden="true">🔐</div><h1>Afterglow Control Room</h1><p class="sub">A private dashboard concept for the invitation owner.</p>
-    <div class="admin-shell"><div style="font-size:34px">🛡️</div><strong>Secure response feed not connected</strong><p class="notice">The current Google Apps Script endpoint accepts submissions, but does not expose a verified owner-only read endpoint yet.</p><div class="menu-grid"><div class="admin-stat"><small>Response feed</small><strong>Locked</strong></div><div class="admin-stat"><small>Notifications</small><strong>Pending</strong></div></div><p class="notice">No response data is stored in this browser or exposed to visitors. Connect a server-verified admin API before enabling private response history.</p></div>
+    <div class="dashboard-head"><div><span class="dashboard-kicker">OWNER WORKSPACE / 2027</span><h2>Invitation overview</h2><p class="notice">A quiet place to review the invitation once its private data connection is configured.</p></div><span class="secure-chip"><i></i> CONNECTION PENDING</span></div>
+    <div class="dashboard-stats">
+      <div class="dashboard-stat"><small>SUBMISSIONS</small><strong>—</strong><span>Awaiting secure feed</span></div>
+      <div class="dashboard-stat"><small>LAST RESPONSE</small><strong>—</strong><span>No data loaded</span></div>
+      <div class="dashboard-stat"><small>DELIVERY</small><strong>LIVE</strong><span>Form endpoint configured</span></div>
+    </div>
+    <div class="dashboard-panel"><div class="dashboard-panel-title"><div><span class="dashboard-kicker">INBOX</span><h3>Recent responses</h3></div><span class="locked-label">🔒 PRIVATE FEED</span></div><div class="dashboard-empty"><div class="empty-orbit">✦</div><strong>Your response feed will appear here</strong><p>The form currently sends submissions to Google Apps Script, but the script has no authenticated owner-only read route. This panel will show real submissions after that secure connection is added.</p></div></div>
+    <div class="dashboard-note"><strong>Security note</strong><p>This hidden entry point is a convenience, not authentication. Response data must only be returned after the server verifies the owner's identity. No response records are being exposed in this page.</p></div>
     <button class="text-link" onclick="showPage('landing')">← Return to invitation</button>
   </section>
 
