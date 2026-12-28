@@ -129,10 +129,10 @@ body:after{
 .card{
   z-index:1;
   color:#fff5e9;
-  background:linear-gradient(155deg,rgba(20,48,38,.96),rgba(35,26,31,.96));
+  background:linear-gradient(155deg,rgba(20,48,38,.76),rgba(35,26,31,.78));
   border:1px solid rgba(237,202,153,.28);
   box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%);
 }
 .card:before{
   content:"✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
@@ -173,6 +173,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#f
 }
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
 
+
+/* Polished interaction system + discreet owner entry */
+button,.button{font-family:inherit;line-height:1.2;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.buttons button{flex:1 1 145px;min-width:0;max-width:220px;padding:14px 20px}
+.choice,.vibe,.menu-item{min-height:58px;border-radius:14px}
+.secret-mark{
+  display:inline-flex;vertical-align:baseline;align-items:center;justify-content:center;
+  width:25px;height:25px;min-height:25px;margin-left:2px;padding:0;
+  border:0;border-radius:50%;background:transparent;color:inherit;
+  font:inherit;font-size:.72em;font-weight:500;opacity:.42;cursor:pointer;
+  box-shadow:none;transition:opacity .2s ease,background .2s ease,transform .2s ease;
+}
+.secret-mark:hover,.secret-mark:focus-visible{opacity:.95;background:rgba(255,255,255,.12);transform:scale(1.08)}
+.secret-mark:focus-visible{outline:2px solid #f0cd91;outline-offset:3px}
+@media(max-width:420px){.buttons{gap:10px}.buttons button{flex-basis:125px;padding:13px 12px}}
+
 </style>
 </head>
 <body>
@@ -203,7 +219,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#f
 
   <section id="question" class="hidden">
     <div class="cup" aria-hidden="true">☕👀</div><div class="eyebrow">Extremely serious question</div>
-    <h1>So... are you coming?</h1><p class="sub">Would you join me for a coffee evening?</p>
+    <h1>So... are you coming<button class="secret-mark" type="button" onclick="openAdmin()" aria-label="Open private owner area" title=" " tabindex="0">?</button></h1><p class="sub">Would you join me for a coffee evening?</p>
     <p class="sub">Please answer responsibly. My imaginary legal team is watching. 😂</p>
     <div class="buttons" id="questionButtons">
       <button class="yes" onclick="chooseAnswer('Yes')">YES 😌</button>
@@ -248,7 +264,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#f
   <section id="success" class="hidden">
     <div class="success-icon" aria-hidden="true"><span class="steam">♨️</span>☕</div><div class="eyebrow">Transmission complete</div><h1 id="successTitle">Message received!</h1><p class="sub" id="successText"></p><p class="notice">The coffee department has received its official paperwork. 😂</p><div id="countdownWrap" class="admin-shell hidden"><div class="eyebrow">Until coffee time</div><div class="countdown"><div><strong id="cdDays">--</strong><small>DAYS</small></div><div><strong id="cdHours">--</strong><small>HOURS</small></div><div><strong id="cdMinutes">--</strong><small>MINUTES</small></div><div><strong id="cdSeconds">--</strong><small>SECONDS</small></div></div><p class="notice" id="countdownLabel"></p></div>
   </section>
-  <footer>Crafted with caffeine & questionable amounts of HTML ☕<br><button class="owner-link" onclick="openAdmin()">Owner’s corner · dashboard preview</button></footer><button class="sound-toggle" id="soundToggle" onclick="toggleSound()" aria-pressed="false">♫ Sound off</button>
+  <footer>Crafted with caffeine & a little Christmas magic ☕</footer><button class="sound-toggle" id="soundToggle" onclick="toggleSound()" aria-pressed="false">♫ Sound off</button>
 </main>
 
 <div id="toastPopup" class="toast-popup hidden" role="status" aria-live="polite" aria-atomic="true">
